@@ -7,11 +7,19 @@ import {
   Armchair,
   ArrowUpRight,
   Banknote,
-  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Plus,
   Ruler,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  useCarousel,
+} from "@/components/ui/carousel"
 import {
   fallbackWorkspaces,
   normalizeWorkspace,
@@ -22,61 +30,117 @@ import {
 
 const lime = "#a4e80c"
 
-const navLinks = [
-  { label: "Home", hasChevron: true },
-  { label: "Pages", hasChevron: true },
-  { label: "Workspace", hasChevron: true },
-  { label: "News", hasChevron: true },
-  { label: "Contact", hasChevron: false },
+const mosaicTiles = [
+  { top: "10%", left: "46%", size: 58 },
+  { top: "6%", left: "61%", size: 40 },
+  { top: "17%", left: "56%", size: 30 },
+  { top: "9%", left: "70%", size: 70 },
+  { top: "25%", left: "63%", size: 44 },
+  { top: "19%", left: "79%", size: 36 },
+  { top: "30%", left: "74%", size: 55 },
+  { top: "36%", left: "59%", size: 38 },
+  { top: "40%", left: "83%", size: 46 },
+  { top: "14%", left: "39%", size: 34 },
+  { top: "33%", left: "90%", size: 50 },
+  { top: "5%", left: "86%", size: 42 },
 ]
 
-function WorkspaceNav() {
+function Marquee({ items }: { items: string[] }) {
+  const base = items.length > 0 ? items : ["Workspaces"]
+  const copies = Math.max(3, Math.ceil(8 / base.length))
+  const sequence = Array.from({ length: copies }, () => base).flat()
+
   return (
-    <header className="flex h-[90px] items-center justify-between">
-      <Link href="/" className="flex items-center gap-2.5">
-        <span className="grid size-10 place-items-center" style={{ color: lime }}>
-          <ArrowUpRight className="size-8" strokeWidth={2.6} />
-        </span>
-        <span
-          className="text-[28px] font-bold tracking-[-0.04em]"
-          style={{ color: lime }}
-        >
-          Deskly
-        </span>
-      </Link>
-
-      <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
-        {navLinks.map((link) => (
-          <Link
-            key={link.label}
-            href={
-              link.label === "Home"
-                ? "/"
-                : `/${link.label.toLowerCase()}`
-            }
-            className="flex items-center gap-1.5 text-[15px] font-medium text-white/90 transition-colors hover:text-white"
-          >
-            {link.label}
-            {link.hasChevron ? (
-              <ChevronDown className="size-4" strokeWidth={2} />
-            ) : null}
-          </Link>
-        ))}
-      </nav>
-
-      <Link
-        href="/#contact"
-        className="group inline-flex items-center gap-3 rounded-lg bg-white py-1.5 pl-5 pr-1.5 text-[13px] font-bold uppercase tracking-[0.02em] text-[#0b0b0b] transition-colors hover:bg-neutral-100"
+    <div className="relative overflow-hidden py-4" style={{ backgroundColor: lime }}>
+      <div
+        className="flex w-max"
+        style={{ animation: "marquee 26s linear infinite" }}
       >
-        <span className="hidden sm:inline">Contact Us</span>
+        {[0, 1].map((copy) => (
+          <div key={copy} className="flex items-center">
+            {sequence.map((item, index) => (
+              <span key={`${copy}-${index}`} className="flex items-center">
+                <span className="whitespace-nowrap px-5 text-[40px] font-bold uppercase leading-none tracking-[-0.02em] text-[#0b0b0b] sm:text-[52px] lg:text-[60px]">
+                  {item}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="text-[22px] leading-none text-[#0b0b0b]/80"
+                >
+                  ✦
+                </span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Mosaic() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 hidden sm:block"
+    >
+      {mosaicTiles.map((tile, index) => (
         <span
-          className="grid size-9 place-items-center rounded-md text-[#0b0b0b] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          style={{ backgroundColor: lime }}
-        >
-          <ArrowUpRight className="size-4" strokeWidth={2.5} />
-        </span>
-      </Link>
-    </header>
+          key={index}
+          className="absolute bg-white/[0.03]"
+          style={{
+            top: tile.top,
+            left: tile.left,
+            width: tile.size,
+            height: tile.size,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+function AutoScroll() {
+  const { api } = useCarousel()
+
+  useEffect(() => {
+    if (!api) {
+      return
+    }
+
+    const timer = setInterval(() => api.scrollNext(), 3500)
+    return () => clearInterval(timer)
+  }, [api])
+
+  return null
+}
+
+function CarouselControls() {
+  const { scrollPrev, scrollNext } = useCarousel()
+
+  return (
+    <div className="mt-8 flex items-center justify-center gap-3">
+      <Button
+        type="button"
+        size="icon"
+        onClick={scrollPrev}
+        aria-label="Previous workspace"
+        className="size-11 rounded-full border-0 text-[#0b0b0b] hover:brightness-105"
+        style={{ backgroundColor: lime }}
+      >
+        <ChevronLeft className="size-5" strokeWidth={2.2} />
+      </Button>
+      <Button
+        type="button"
+        size="icon"
+        onClick={scrollNext}
+        aria-label="Next workspace"
+        className="size-11 rounded-full border-0 text-[#0b0b0b] hover:brightness-105"
+        style={{ backgroundColor: lime }}
+      >
+        <ChevronRight className="size-5" strokeWidth={2.2} />
+      </Button>
+    </div>
   )
 }
 
@@ -187,57 +251,72 @@ export default function WorkSpacePage() {
 
   return (
     <main className="flex flex-1 flex-col bg-white">
-      <section className="w-full bg-white px-3 pb-4 pt-2 sm:px-4 lg:px-6">
-        <div className="relative mx-auto w-full max-w-[1840px] overflow-hidden rounded-[24px] bg-[#0c2b33]">
-          <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 xl:px-10">
-            <WorkspaceNav />
+      <section className="w-full bg-white px-2 py-2 sm:px-3 sm:py-3">
+        <div className="relative mx-auto w-full max-w-[1900px] overflow-hidden rounded-[20px] bg-[#0c2b33]">
+          <Marquee items={workspaces.map((workspace) => workspace.title)} />
 
-            <div className="flex flex-col items-center pb-20 pt-10 text-center sm:pb-24 sm:pt-14">
-              <h1 className="text-[40px] font-semibold leading-none tracking-[-0.03em] text-white sm:text-[52px]">
-                Workspaces
+          <div className="relative">
+            <Mosaic />
+
+            <div className="relative z-10 px-4 pb-16 pt-8 text-center sm:px-6 sm:pb-20 sm:pt-10">
+              <span
+                aria-hidden="true"
+                className="mx-auto block size-3 rounded-full"
+                style={{ backgroundColor: lime }}
+              />
+
+              <div className="mt-12 flex items-center justify-center gap-2">
+                <span
+                  className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
+                  style={{ backgroundColor: lime }}
+                >
+                  <Plus className="size-3.5" strokeWidth={3} />
+                </span>
+                <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white">
+                  Meet Space
+                </span>
+              </div>
+
+              <h1 className="mt-5 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[50px]">
+                Discover Our Professional
+                <span
+                  className="mt-1 block font-normal italic"
+                  style={{ fontFamily: "var(--font-instrument-serif)" }}
+                >
+                  Deskly Meet Space
+                </span>
               </h1>
 
-              <nav
-                aria-label="Breadcrumb"
-                className="mt-7 inline-flex items-center gap-3 rounded-full bg-white/[0.06] px-6 py-3 text-[14px] ring-1 ring-white/10"
-              >
-                <Link
-                  href="/"
-                  className="text-white/70 transition-colors hover:text-white"
-                >
-                  Home
-                </Link>
-                <span className="text-white/30">/</span>
-                <span className="font-medium text-white">Workspaces</span>
-              </nav>
+              <div className="mx-auto mt-12 w-full max-w-[1280px] sm:mt-14">
+                {workspaces.length === 0 ? (
+                  <p className="py-16 text-[15px] text-white/70">
+                    No workspaces yet. Add one from the add workspace page.
+                  </p>
+                ) : (
+                  <Carousel
+                    opts={{ loop: true, align: "start" }}
+                    className="w-full"
+                  >
+                    <AutoScroll />
+                    <CarouselContent className="ml-0">
+                      {workspaces.map((workspace, index) => (
+                        <CarouselItem
+                          key={workspace.id}
+                          className="basis-full pl-0"
+                        >
+                          <WorkspaceCard
+                            workspace={workspace}
+                            index={index}
+                          />
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                    <CarouselControls />
+                  </Carousel>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="w-full bg-white px-4 pb-20 pt-16 sm:px-6 lg:px-10">
-        <div className="relative mx-auto w-full max-w-[1290px]">
-          <span
-            aria-hidden="true"
-            className="absolute -top-10 right-2 hidden size-3 rounded-full sm:block"
-            style={{ backgroundColor: lime }}
-          />
-
-          {workspaces.length === 0 ? (
-            <p className="py-16 text-center text-[15px] text-neutral-500">
-              No workspaces yet. Add one from the add workspace page.
-            </p>
-          ) : (
-            <div className="flex flex-col gap-8 lg:gap-10">
-              {workspaces.map((workspace, index) => (
-                <WorkspaceCard
-                  key={workspace.id}
-                  workspace={workspace}
-                  index={index}
-                />
-              ))}
-            </div>
-          )}
         </div>
       </section>
     </main>
