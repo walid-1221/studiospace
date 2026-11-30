@@ -4,11 +4,9 @@ import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
-  { label: "Home", hasChevron: true },
-  { label: "Pages", hasChevron: true },
-  { label: "Workspace", hasChevron: true },
-  { label: "News", hasChevron: true },
-  { label: "Contact", hasChevron: false },
+  { href: "/", label: "Home" },
+  { href: "/workspace", label: "Workspace" },
+  { href: "/add-workspace", label: "Add Workspace" },
 ]
 
 export function Navbar() {
@@ -28,7 +26,7 @@ export function Navbar() {
           {navLinks.map((link) => (
             <Link
               key={link.label}
-              href={`/${link.label.toLowerCase()}`}
+              href={link.href}
               className="flex items-center gap-1.5 text-[15px] font-medium text-[#0b0b0b] transition-opacity hover:opacity-60"
             >
               {link.label}
