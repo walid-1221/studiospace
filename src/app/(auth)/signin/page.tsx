@@ -1,10 +1,10 @@
 "use client"
 
 import type { ComponentProps, FormEvent } from "react"
-import { useState } from "react"
+import { Suspense, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 
 import { cn } from "cn"
 
@@ -20,11 +20,20 @@ import {
 import { Input } from "@/components/ui/input"
 import { authClient } from "@/lib/auth-client"
 
+function getRedirectTarget(value: string | null) {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) {
+    return "/"
+  }
+  return value
+}
+
 export function SignInForm({
   className,
   ...props
 }: ComponentProps<"div">) {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const redirectTo = getRedirectTarget(searchParams.get("redirect"))
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
@@ -39,7 +48,7 @@ export function SignInForm({
       const { error: signInError } = await authClient.signIn.email({
         email,
         password,
-        callbackURL: "/",
+        callbackURL: redirectTo,
       })
 
       if (signInError) {
@@ -47,7 +56,7 @@ export function SignInForm({
         return
       }
 
-      router.push("/")
+      router.push(redirectTo)
       router.refresh()
     } catch (err) {
       setError(
@@ -64,7 +73,7 @@ export function SignInForm({
     try {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/",
+        callbackURL: redirectTo,
       })
     } catch (err) {
       setError(
@@ -178,7 +187,9 @@ export function SignInForm({
 export default function SignInPage() {
   return (
     <main className="flex min-h-svh items-center justify-center bg-[#f5f5f3] p-4 sm:p-6 md:p-10">
-      <SignInForm className="w-full max-w-4xl" />
+      <Suspense fallback={<div className="h-[520px] w-full max-w-4xl" />}>
+        <SignInForm className="w-full max-w-4xl" />
+      </Suspense>
     </main>
   )
 }

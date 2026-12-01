@@ -2,6 +2,8 @@ import { About } from "@/components/about";
 import { Banner } from "@/components/banner";
 import { Features } from "@/components/features";
 import { FunFacts } from "@/components/funfacts";
+import { Testimonials } from "@/components/testimonials";
+import { Workspace } from "@/components/workspace";
 
 export default function Home() {
   return (
@@ -12,8 +14,10 @@ export default function Home() {
           <About />
           <Features />
           <FunFacts />
+          <Workspace />
         </div>
       </section>
+      <Testimonials />
     </main>
   );
 }

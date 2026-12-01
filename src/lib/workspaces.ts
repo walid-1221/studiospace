@@ -1,5 +1,6 @@
 export type Workspace = {
   id: string
+  ownerId: string
   title: string
   square: string
   workplace: string
@@ -19,6 +20,7 @@ export const WORKSPACES_API =
 export const fallbackWorkspaces: Workspace[] = [
   {
     id: "seed-conference-hall",
+    ownerId: "",
     title: "Conference Hall",
     square: "45 m",
     workplace: "2",
@@ -28,6 +30,7 @@ export const fallbackWorkspaces: Workspace[] = [
   },
   {
     id: "seed-interview-space",
+    ownerId: "",
     title: "Interview Space",
     square: "30 m",
     workplace: "3",
@@ -43,6 +46,7 @@ export function normalizeWorkspace(
 ): Workspace {
   return {
     id: doc._id ?? doc.id ?? `workspace-${index}`,
+    ownerId: doc.ownerId ?? "",
     title: doc.title ?? "Untitled Workspace",
     square: doc.square ?? "",
     workplace: doc.workplace ?? "",

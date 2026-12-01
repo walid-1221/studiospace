@@ -1,7 +1,7 @@
 "use client"
 
 import type { ChangeEvent, FormEvent } from "react"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useRouter } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
@@ -35,14 +35,8 @@ const initialForm: WorkspaceForm = {
 
 export default function AddWorkspacePage() {
   const router = useRouter()
-  const { data: session, isPending } = authClient.useSession()
+  const { data: session } = authClient.useSession()
   const [formData, setFormData] = useState<WorkspaceForm>(initialForm)
-
-  useEffect(() => {
-    if (!isPending && !session) {
-      router.replace("/signin")
-    }
-  }, [isPending, session, router])
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -51,13 +45,19 @@ export default function AddWorkspacePage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
 
+    const ownerId = session?.user.id
+    if (!ownerId) {
+      router.push("/signin?redirect=/add-workspace")
+      return
+    }
+
     try {
       const response = await fetch(`${WORKSPACES_API}/add-workspace`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, ownerId }),
       })
 
       if (!response.ok) {
@@ -69,18 +69,6 @@ export default function AddWorkspacePage() {
     } catch {
       alert("Could not add the workspace. Please try again.")
     }
-  }
-
-  if (isPending) {
-    return (
-      <main className="flex min-h-[60vh] items-center justify-center bg-[#f5f5f3]">
-        <p className="text-sm text-neutral-500">Checking your session...</p>
-      </main>
-    )
-  }
-
-  if (!session) {
-    return null
   }
 
   return (

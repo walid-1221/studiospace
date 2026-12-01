@@ -25,7 +25,7 @@ import {
   normalizeWorkspace,
   WORKSPACES_API,
   type ApiWorkspace,
-  type Workspace,
+  type Workspace as WorkspaceItem,
 } from "@/lib/workspaces"
 
 const lime = "#a4e80c"
@@ -54,7 +54,7 @@ function Marquee({ items }: { items: string[] }) {
     <div className="relative overflow-hidden py-4" style={{ backgroundColor: lime }}>
       <div
         className="flex w-max"
-        style={{ animation: "marquee 26s linear infinite" }}
+        style={{ animation: "marquee 52s linear infinite" }}
       >
         {[0, 1].map((copy) => (
           <div key={copy} className="flex items-center">
@@ -148,7 +148,7 @@ function WorkspaceCard({
   workspace,
   index,
 }: {
-  workspace: Workspace
+  workspace: WorkspaceItem
   index: number
 }) {
   const number = String(index + 1).padStart(2, "0")
@@ -187,7 +187,8 @@ function WorkspaceCard({
           </div>
 
           <Button
-            render={<Link href={workspace.link || "#"} />}
+            nativeButton={false}
+            render={<Link href={`/workspace/${workspace.id}`} />}
             className="mt-6 h-auto w-full max-w-[230px] justify-between gap-0 rounded-lg p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
             style={{ backgroundColor: lime }}
           >
@@ -212,8 +213,8 @@ function WorkspaceCard({
   )
 }
 
-export default function WorkSpacePage() {
-  const [workspaces, setWorkspaces] = useState<Workspace[]>(fallbackWorkspaces)
+export function Workspace() {
+  const [workspaces, setWorkspaces] = useState<WorkspaceItem[]>(fallbackWorkspaces)
 
   useEffect(() => {
     let active = true
@@ -250,75 +251,62 @@ export default function WorkSpacePage() {
   }, [])
 
   return (
-    <main className="flex flex-1 flex-col bg-white">
-      <section className="w-full bg-white px-2 py-2 sm:px-3 sm:py-3">
-        <div className="relative mx-auto w-full max-w-[1900px] overflow-hidden rounded-[20px] bg-[#0c2b33]">
-          <Marquee items={workspaces.map((workspace) => workspace.title)} />
+    <div className="relative mx-auto w-full max-w-[1900px] overflow-hidden rounded-[20px] bg-[#0c2b33]">
+      <Marquee items={workspaces.map((workspace) => workspace.title)} />
 
-          <div className="relative">
-            <Mosaic />
+      <div className="relative">
+        <Mosaic />
 
-            <div className="relative z-10 px-4 pb-16 pt-8 text-center sm:px-6 sm:pb-20 sm:pt-10">
-              <span
-                aria-hidden="true"
-                className="mx-auto block size-3 rounded-full"
-                style={{ backgroundColor: lime }}
-              />
+        <div className="relative z-10 px-4 pb-16 pt-8 text-center sm:px-6 sm:pb-20 sm:pt-10">
+          <span
+            aria-hidden="true"
+            className="mx-auto block size-3 rounded-full"
+            style={{ backgroundColor: lime }}
+          />
 
-              <div className="mt-12 flex items-center justify-center gap-2">
-                <span
-                  className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
-                  style={{ backgroundColor: lime }}
-                >
-                  <Plus className="size-3.5" strokeWidth={3} />
-                </span>
-                <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white">
-                  Meet Space
-                </span>
-              </div>
+          <div className="mt-12 flex items-center justify-center gap-2">
+            <span
+              className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
+              style={{ backgroundColor: lime }}
+            >
+              <Plus className="size-3.5" strokeWidth={3} />
+            </span>
+            <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white">
+              Meet Space
+            </span>
+          </div>
 
-              <h1 className="mt-5 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[50px]">
-                Discover Our Professional
-                <span
-                  className="mt-1 block font-normal italic"
-                  style={{ fontFamily: "var(--font-instrument-serif)" }}
-                >
-                  Deskly Meet Space
-                </span>
-              </h1>
+          <h1 className="mt-5 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[50px]">
+            Discover Our Professional
+            <span
+              className="mt-1 block font-normal italic"
+              style={{ fontFamily: "var(--font-instrument-serif)" }}
+            >
+              Deskly Meet Space
+            </span>
+          </h1>
 
-              <div className="mx-auto mt-12 w-full max-w-[1280px] sm:mt-14">
-                {workspaces.length === 0 ? (
-                  <p className="py-16 text-[15px] text-white/70">
-                    No workspaces yet. Add one from the add workspace page.
-                  </p>
-                ) : (
-                  <Carousel
-                    opts={{ loop: true, align: "start" }}
-                    className="w-full"
-                  >
-                    <AutoScroll />
-                    <CarouselContent className="ml-0">
-                      {workspaces.map((workspace, index) => (
-                        <CarouselItem
-                          key={workspace.id}
-                          className="basis-full pl-0"
-                        >
-                          <WorkspaceCard
-                            workspace={workspace}
-                            index={index}
-                          />
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                    <CarouselControls />
-                  </Carousel>
-                )}
-              </div>
-            </div>
+          <div className="mx-auto mt-12 w-full max-w-[1280px] sm:mt-14">
+            {workspaces.length === 0 ? (
+              <p className="py-16 text-[15px] text-white/70">
+                No workspaces yet. Add one from the add workspace page.
+              </p>
+            ) : (
+              <Carousel opts={{ loop: true, align: "start" }} className="w-full">
+                <AutoScroll />
+                <CarouselContent className="ml-0">
+                  {workspaces.map((workspace, index) => (
+                    <CarouselItem key={workspace.id} className="basis-full pl-0">
+                      <WorkspaceCard workspace={workspace} index={index} />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselControls />
+              </Carousel>
+            )}
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </div>
   )
 }
