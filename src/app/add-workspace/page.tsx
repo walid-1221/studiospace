@@ -1,7 +1,7 @@
 "use client"
 
 import type { ChangeEvent, FormEvent } from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
@@ -12,6 +12,8 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { authClient } from "@/lib/auth-client"
+import { WORKSPACES_API } from "@/lib/workspaces"
 
 type WorkspaceForm = {
   title: string
@@ -33,7 +35,14 @@ const initialForm: WorkspaceForm = {
 
 export default function AddWorkspacePage() {
   const router = useRouter()
+  const { data: session, isPending } = authClient.useSession()
   const [formData, setFormData] = useState<WorkspaceForm>(initialForm)
+
+  useEffect(() => {
+    if (!isPending && !session) {
+      router.replace("/signin")
+    }
+  }, [isPending, session, router])
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -41,18 +50,37 @@ export default function AddWorkspacePage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    await fetch("http://localhost:8000/add-workspace", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    })
 
-    console.log("Submitting Data:", formData)
+    try {
+      const response = await fetch(`${WORKSPACES_API}/add-workspace`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
 
-    alert("Workspace Added Successfully!")
-    router.push("/workspace")
+      if (!response.ok) {
+        throw new Error("Failed to add workspace")
+      }
+
+      alert("Workspace Added Successfully!")
+      router.push("/workspace")
+    } catch {
+      alert("Could not add the workspace. Please try again.")
+    }
+  }
+
+  if (isPending) {
+    return (
+      <main className="flex min-h-[60vh] items-center justify-center bg-[#f5f5f3]">
+        <p className="text-sm text-neutral-500">Checking your session...</p>
+      </main>
+    )
+  }
+
+  if (!session) {
+    return null
   }
 
   return (

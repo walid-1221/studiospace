@@ -1,7 +1,11 @@
+"use client"
+
 import Link from "next/link"
-import { ArrowUpRight, ChevronDown } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { ArrowUpRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { authClient } from "@/lib/auth-client"
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -10,6 +14,15 @@ const navLinks = [
 ]
 
 export function Navbar() {
+  const router = useRouter()
+  const { data: session, isPending } = authClient.useSession()
+
+  async function handleSignOut() {
+    await authClient.signOut()
+    router.push("/")
+    router.refresh()
+  }
+
   return (
     <header className="w-full bg-white">
       <div className="mx-auto flex h-[90px] w-full max-w-[1440px] items-center justify-between px-4 sm:px-6 xl:px-10">
@@ -30,29 +43,45 @@ export function Navbar() {
               className="flex items-center gap-1.5 text-[15px] font-medium text-[#0b0b0b] transition-opacity hover:opacity-60"
             >
               {link.label}
-              {link.hasChevron ? (
-                <ChevronDown className="size-4" strokeWidth={2} />
-              ) : null}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <Button
-            variant="ghost"
-            render={<Link href="/signin" />}
-            className="h-10 rounded-lg px-4 text-[14px] font-semibold text-[#0b0b0b] hover:bg-neutral-100"
-          >
-            Sign In
-          </Button>
+          {isPending ? (
+            <div className="h-11 w-32" aria-hidden="true" />
+          ) : session ? (
+            <>
+              <span className="hidden max-w-[180px] truncate text-[14px] font-medium text-[#0b0b0b] sm:inline">
+                {session.user.name || session.user.email}
+              </span>
+              <Button
+                variant="ghost"
+                onClick={handleSignOut}
+                className="h-10 rounded-lg px-4 text-[14px] font-semibold text-[#0b0b0b] hover:bg-neutral-100"
+              >
+                Sign Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="ghost"
+                render={<Link href="/signin" />}
+                className="h-10 rounded-lg px-4 text-[14px] font-semibold text-[#0b0b0b] hover:bg-neutral-100"
+              >
+                Sign In
+              </Button>
 
-          <Button
-            render={<Link href="/signup" />}
-            className="group h-11 gap-2 rounded-lg bg-[#a4e80c] px-5 text-[13px] font-bold uppercase tracking-[0.02em] text-[#0b0b0b] hover:bg-[#b2f000] sm:px-6"
-          >
-            Sign Up
-            <ArrowUpRight className="size-4" strokeWidth={2.5} />
-          </Button>
+              <Button
+                render={<Link href="/signup" />}
+                className="group h-11 gap-2 rounded-lg bg-[#a4e80c] px-5 text-[13px] font-bold uppercase tracking-[0.02em] text-[#0b0b0b] hover:bg-[#b2f000] sm:px-6"
+              >
+                Sign Up
+                <ArrowUpRight className="size-4" strokeWidth={2.5} />
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>
