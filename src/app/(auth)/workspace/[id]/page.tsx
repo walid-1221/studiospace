@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
+import { authFetch } from "@/lib/auth-token"
 import { addBooking, isBooked } from "@/lib/bookings"
 import {
   fallbackWorkspaces,
@@ -144,7 +145,7 @@ function WorkspaceDetail() {
 
     const load = async () => {
       try {
-        const response = await fetch(
+        const response = await authFetch(
           `${WORKSPACES_API}/workspaces/${encodeURIComponent(id)}`,
           { cache: "no-store" }
         )
