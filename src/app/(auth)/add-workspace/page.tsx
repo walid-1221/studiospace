@@ -14,6 +14,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
+import { authFetch } from "@/lib/auth-token"
 import { WORKSPACES_API } from "@/lib/workspaces"
 
 type WorkspaceForm = {
@@ -53,12 +54,12 @@ export default function AddWorkspacePage() {
     }
 
     try {
-      const response = await fetch(`${WORKSPACES_API}/add-workspace`, {
+      const response = await authFetch(`${WORKSPACES_API}/add-workspace`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ ...formData, ownerId }),
+        body: JSON.stringify(formData),
       })
 
       if (!response.ok) {

@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { authClient } from "@/lib/auth-client"
+import { getAuthToken } from "@/lib/auth-token"
 
 function getRedirectTarget(value: string | null) {
   if (!value || !value.startsWith("/") || value.startsWith("//")) {
@@ -56,6 +57,7 @@ export function SignInForm({
         return
       }
 
+      await getAuthToken(true).catch(() => null)
       router.push(redirectTo)
       router.refresh()
     } catch (err) {

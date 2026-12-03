@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { authClient } from "@/lib/auth-client"
+import { getAuthToken } from "@/lib/auth-token"
 
 export function SignupForm({
   className,
@@ -61,6 +62,7 @@ export function SignupForm({
         return
       }
 
+      await getAuthToken(true).catch(() => null)
       router.push("/")
       router.refresh()
     } catch (err) {

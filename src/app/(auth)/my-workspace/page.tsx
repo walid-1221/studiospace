@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
+import { authFetch } from "@/lib/auth-token"
 import {
   normalizeWorkspace,
   WORKSPACES_API,
@@ -127,7 +128,7 @@ export default function MyWorkspacePage() {
 
     const load = async () => {
       try {
-        const res = await fetch(
+        const res = await authFetch(
           `${WORKSPACES_API}/workspaces?ownerId=${encodeURIComponent(userId)}`,
           { cache: "no-store" }
         )
@@ -175,7 +176,7 @@ export default function MyWorkspacePage() {
     setDeletingId(workspace.id)
 
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `${WORKSPACES_API}/workspaces/${encodeURIComponent(
           workspace.id
         )}?ownerId=${encodeURIComponent(userId)}`,
