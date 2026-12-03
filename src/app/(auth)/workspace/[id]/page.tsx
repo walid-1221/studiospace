@@ -3,12 +3,15 @@
 import { Suspense, useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { useParams } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, ArrowUpRight, Armchair, Banknote, Ruler } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
+import { toast } from "@/components/ui/toast"
+import { authClient } from "@/lib/auth-client"
+import { addBooking, isBooked } from "@/lib/bookings"
 import {
   fallbackWorkspaces,
   normalizeWorkspace,
@@ -67,11 +70,74 @@ export default function WorkspaceDetailPage() {
 
 function WorkspaceDetail() {
   const params = useParams<{ id: string }>()
+  const router = useRouter()
+  const { data: session } = authClient.useSession()
   const id = params.id
   const [workspace, setWorkspace] = useState<Workspace | null>(null)
+  const [booked, setBooked] = useState(false)
   const [status, setStatus] = useState<"loading" | "ready" | "missing">(
     "loading"
   )
+
+  useEffect(() => {
+    let active = true
+
+    const syncBooking = async () => {
+      const userId = session?.user.id
+      if (!active) {
+        return
+      }
+
+      if (!userId || !workspace) {
+        setBooked(false)
+        return
+      }
+
+      setBooked(isBooked(userId, workspace.id))
+    }
+
+    syncBooking()
+
+    return () => {
+      active = false
+    }
+  }, [session?.user.id, workspace])
+
+  function handleBook() {
+    if (!workspace) {
+      return
+    }
+
+    const userId = session?.user.id
+
+    if (!userId) {
+      toast.add({
+        type: "info",
+        title: "Sign in required",
+        description: "Please sign in to book this workspace.",
+      })
+      router.push(`/signin?redirect=/workspace/${workspace.id}`)
+      return
+    }
+
+    if (isBooked(userId, workspace.id)) {
+      setBooked(true)
+      toast.add({
+        type: "info",
+        title: "Already booked",
+        description: "This workspace is already in My Booking.",
+      })
+      return
+    }
+
+    addBooking(userId, workspace)
+    setBooked(true)
+    toast.add({
+      type: "success",
+      title: "Booking confirmed",
+      description: `${workspace.title} has been added to My Booking.`,
+    })
+  }
 
   useEffect(() => {
     let active = true
@@ -217,18 +283,12 @@ function WorkspaceDetail() {
                       </p>
                     </div>
                     <Button
-                      nativeButton={false}
-                      render={
-                        <Link
-                          href={`mailto:info@help.com?subject=${encodeURIComponent(
-                            `Booking: ${workspace.title}`
-                          )}`}
-                        />
-                      }
+                      type="button"
+                      onClick={handleBook}
                       className="h-12 gap-2 rounded-lg px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-[#0b0b0b] hover:brightness-105"
                       style={{ backgroundColor: lime }}
                     >
-                      Book Now
+                      {booked ? "Booked" : "Book Now"}
                       <ArrowUpRight className="size-4" />
                     </Button>
                   </div>

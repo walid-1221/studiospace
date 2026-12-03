@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import {
   ArrowUpRight,
   Building2,
+  CalendarCheck,
   LogOut,
   Mail,
   Settings,
@@ -30,6 +31,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/workspace", label: "Workspace" },
   { href: "/my-workspace", label: "My Workspace", authOnly: true },
+  { href: "/my-booking", label: "My Booking", authOnly: true },
   { href: "/add-workspace", label: "Add Workspace" },
 ]
 
@@ -139,6 +141,16 @@ export function Navbar() {
                         strokeWidth={1.8}
                       />
                       My workspace
+                    </Link>
+                    <Link
+                      href="/my-booking"
+                      className="flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] font-medium text-[#0b0b0b] transition-colors hover:bg-neutral-100"
+                    >
+                      <CalendarCheck
+                        className="size-4 text-[#6b7280]"
+                        strokeWidth={1.8}
+                      />
+                      My booking
                     </Link>
                   </div>
 

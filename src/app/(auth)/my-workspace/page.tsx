@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import {
   normalizeWorkspace,
@@ -188,8 +189,17 @@ export default function MyWorkspacePage() {
       setWorkspaces((prev) =>
         prev.filter((item) => item.id !== workspace.id)
       )
+      toast.add({
+        type: "success",
+        title: "Workspace deleted",
+        description: `${workspace.title} has been removed.`,
+      })
     } catch {
-      window.alert("Could not delete the workspace. Please try again.")
+      toast.add({
+        type: "error",
+        title: "Could not delete workspace",
+        description: "Something went wrong. Please try again.",
+      })
     } finally {
       setDeletingId(null)
     }

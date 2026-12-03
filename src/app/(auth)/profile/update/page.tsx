@@ -1,10 +1,10 @@
 "use client"
 
-import type { FormEvent } from "react"
-import { useState } from "react"
+import type { ChangeEvent, FormEvent } from "react"
+import { useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, CheckCircle2, Save } from "lucide-react"
+import { ArrowLeft, CheckCircle2, Save, Upload, X } from "lucide-react"
 
 import {
   Avatar,
@@ -19,10 +19,13 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { getAvatarSrc, getInitials } from "@/lib/avatar"
 
 const lime = "#a4e80c"
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+const MAX_IMAGE_DIMENSION = 512
 
 type SessionUser = {
   id: string
@@ -31,14 +34,62 @@ type SessionUser = {
   image?: string | null
 }
 
+function readFileAsDataUrl(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = () => reject(new Error("Could not read the image."))
+    reader.readAsDataURL(file)
+  })
+}
+
+function loadImage(src: string) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const image = new window.Image()
+    image.onload = () => resolve(image)
+    image.onerror = () => reject(new Error("Could not load the image."))
+    image.src = src
+  })
+}
+
+async function fileToAvatarDataUrl(file: File) {
+  const dataUrl = await readFileAsDataUrl(file)
+  const image = await loadImage(dataUrl)
+
+  const scale = Math.min(
+    1,
+    MAX_IMAGE_DIMENSION / Math.max(image.width, image.height)
+  )
+  const width = Math.max(1, Math.round(image.width * scale))
+  const height = Math.max(1, Math.round(image.height * scale))
+
+  const canvas = document.createElement("canvas")
+  canvas.width = width
+  canvas.height = height
+
+  const context = canvas.getContext("2d")
+  if (!context) {
+    return dataUrl
+  }
+
+  context.fillStyle = "#ffffff"
+  context.fillRect(0, 0, width, height)
+  context.drawImage(image, 0, 0, width, height)
+
+  return canvas.toDataURL("image/jpeg", 0.85)
+}
+
 function UpdateProfileForm({ user }: { user: SessionUser }) {
   const router = useRouter()
+  const fileInputRef = useRef<HTMLInputElement>(null)
   const [name, setName] = useState(user.name ?? "")
   const [image, setImage] = useState(user.image ?? "")
   const [status, setStatus] = useState<"idle" | "saving" | "success" | "error">(
     "idle"
   )
   const [error, setError] = useState<string | null>(null)
+  const [imageError, setImageError] = useState<string | null>(null)
+  const [processing, setProcessing] = useState(false)
 
   const previewSrc = getAvatarSrc({
     image,
@@ -46,6 +97,36 @@ function UpdateProfileForm({ user }: { user: SessionUser }) {
     size: 256,
   })
   const initials = getInitials(name, user.email)
+
+  async function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ""
+
+    if (!file) {
+      return
+    }
+
+    if (!file.type.startsWith("image/")) {
+      setImageError("Please choose an image file.")
+      return
+    }
+
+    if (file.size > MAX_IMAGE_BYTES) {
+      setImageError("Please choose an image that is 5 MB or smaller.")
+      return
+    }
+
+    setImageError(null)
+    setProcessing(true)
+
+    try {
+      setImage(await fileToAvatarDataUrl(file))
+    } catch {
+      setImageError("Could not process that image. Please try another one.")
+    } finally {
+      setProcessing(false)
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -61,16 +142,32 @@ function UpdateProfileForm({ user }: { user: SessionUser }) {
       if (updateError) {
         setStatus("error")
         setError(updateError.message ?? "Could not update your details.")
+        toast.add({
+          type: "error",
+          title: "Update failed",
+          description:
+            updateError.message ?? "Could not update your details.",
+        })
         return
       }
 
       setStatus("success")
+      toast.add({
+        type: "success",
+        title: "Profile updated",
+        description: "Your details have been saved.",
+      })
       router.refresh()
     } catch (err) {
       setStatus("error")
-      setError(
+      const message =
         err instanceof Error ? err.message : "Could not update your details."
-      )
+      setError(message)
+      toast.add({
+        type: "error",
+        title: "Update failed",
+        description: message,
+      })
     }
   }
 
@@ -89,8 +186,8 @@ function UpdateProfileForm({ user }: { user: SessionUser }) {
             <p className="mt-1 text-[13px] text-[#6b7280]">{user.email}</p>
           </div>
           <p className="max-w-[200px] text-[12px] leading-5 text-[#8a8f98]">
-            Paste an image link below to set your profile photo. Leave it empty
-            to keep the default avatar.
+            Upload a photo from your device to set your profile picture. Leave
+            it empty to keep the default avatar.
           </p>
         </div>
 
@@ -112,20 +209,56 @@ function UpdateProfileForm({ user }: { user: SessionUser }) {
             </Field>
 
             <Field>
-              <FieldLabel htmlFor="image">Profile Photo URL</FieldLabel>
-              <Input
+              <FieldLabel htmlFor="image">Profile Photo</FieldLabel>
+              <input
+                ref={fileInputRef}
                 id="image"
                 name="image"
-                type="url"
-                placeholder="https://example.com/photo.jpg"
-                value={image}
-                onChange={(event) => setImage(event.target.value)}
-                className="h-11"
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                className="sr-only"
+                onChange={handleImageChange}
               />
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={processing}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="h-11 gap-2 rounded-lg px-5 text-[13px] font-semibold text-[#0b0b0b]"
+                >
+                  <Upload className="size-4" strokeWidth={2} />
+                  {processing
+                    ? "Processing..."
+                    : image
+                      ? "Change Photo"
+                      : "Upload Photo"}
+                </Button>
+                {image ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    disabled={processing}
+                    onClick={() => {
+                      setImage("")
+                      setImageError(null)
+                    }}
+                    className="h-11 gap-2 rounded-lg px-4 text-[13px] font-semibold text-[#b42318] hover:bg-red-50 hover:text-[#b42318]"
+                  >
+                    <X className="size-4" strokeWidth={2} />
+                    Remove
+                  </Button>
+                ) : null}
+              </div>
               <FieldDescription>
-                Use a direct image link. Clear this field to use the default
-                photo.
+                Choose an image from your device (JPG, PNG, WebP or GIF, up to 5
+                MB).
               </FieldDescription>
+              {imageError ? (
+                <p role="alert" className="text-sm text-destructive">
+                  {imageError}
+                </p>
+              ) : null}
             </Field>
 
             <Field>
@@ -163,7 +296,7 @@ function UpdateProfileForm({ user }: { user: SessionUser }) {
             <div className="flex flex-wrap items-center gap-3">
               <Button
                 type="submit"
-                disabled={status === "saving"}
+                disabled={status === "saving" || processing}
                 className="h-11 gap-2 rounded-lg px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
                 style={{ backgroundColor: lime }}
               >

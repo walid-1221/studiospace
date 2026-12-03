@@ -213,7 +213,7 @@ function WorkspaceCard({
   )
 }
 
-export function Workspace() {
+export function Workspace({ limit }: { limit?: number }) {
   const [workspaces, setWorkspaces] = useState<WorkspaceItem[]>(fallbackWorkspaces)
 
   useEffect(() => {
@@ -250,9 +250,12 @@ export function Workspace() {
     }
   }, [])
 
+  const visibleWorkspaces =
+    typeof limit === "number" ? workspaces.slice(0, limit) : workspaces
+
   return (
     <div className="relative mx-auto w-full max-w-[1900px] overflow-hidden rounded-[20px] bg-[#0c2b33]">
-      <Marquee items={workspaces.map((workspace) => workspace.title)} />
+      <Marquee items={visibleWorkspaces.map((workspace) => workspace.title)} />
 
       <div className="relative">
         <Mosaic />
@@ -287,7 +290,7 @@ export function Workspace() {
           </h1>
 
           <div className="mx-auto mt-12 w-full max-w-[1280px] sm:mt-14">
-            {workspaces.length === 0 ? (
+            {visibleWorkspaces.length === 0 ? (
               <p className="py-16 text-[15px] text-white/70">
                 No workspaces yet. Add one from the add workspace page.
               </p>
@@ -295,7 +298,7 @@ export function Workspace() {
               <Carousel opts={{ loop: true, align: "start" }} className="w-full">
                 <AutoScroll />
                 <CarouselContent className="ml-0">
-                  {workspaces.map((workspace, index) => (
+                  {visibleWorkspaces.map((workspace, index) => (
                     <CarouselItem key={workspace.id} className="basis-full pl-0">
                       <WorkspaceCard workspace={workspace} index={index} />
                     </CarouselItem>

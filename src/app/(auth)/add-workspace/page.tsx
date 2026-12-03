@@ -12,6 +12,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { WORKSPACES_API } from "@/lib/workspaces"
 
@@ -64,10 +65,19 @@ export default function AddWorkspacePage() {
         throw new Error("Failed to add workspace")
       }
 
-      alert("Workspace Added Successfully!")
+      toast.add({
+        type: "success",
+        title: "Workspace added",
+        description: `${formData.title} is now live in the workspace list.`,
+      })
+      setFormData(initialForm)
       router.push("/workspace")
     } catch {
-      alert("Could not add the workspace. Please try again.")
+      toast.add({
+        type: "error",
+        title: "Could not add workspace",
+        description: "Something went wrong. Please try again.",
+      })
     }
   }
 

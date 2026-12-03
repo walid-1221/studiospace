@@ -14,7 +14,7 @@ export default function Home() {
           <About />
           <Features />
           <FunFacts />
-          <Workspace />
+          <Workspace limit={6} />
         </div>
       </section>
       <Testimonials />
