@@ -213,7 +213,77 @@ function WorkspaceCard({
   )
 }
 
-export function Workspace({ limit }: { limit?: number }) {
+function WorkspaceGridCard({
+  workspace,
+  index,
+}: {
+  workspace: WorkspaceItem
+  index: number
+}) {
+  const number = String(index + 1).padStart(2, "0")
+
+  return (
+    <article className="group flex flex-col overflow-hidden rounded-[14px] bg-[#123a3b] ring-1 ring-white/10">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#0d2b30]">
+        <Image
+          src={workspace.image}
+          alt={workspace.title}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-[#0b0b0b]"
+          style={{ backgroundColor: lime }}
+        >
+          {number}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col bg-gradient-to-b from-[#18403d] to-[#0d2b30] p-5 text-white">
+        <h2 className="truncate text-[20px] font-semibold tracking-[-0.01em]">
+          {workspace.title}
+        </h2>
+
+        <div className="mt-4 space-y-2.5 text-[13px] text-white/85">
+          <p className="flex items-center gap-2.5">
+            <Ruler className="size-4 text-white/70" strokeWidth={1.6} />
+            <span>Square: {workspace.square}</span>
+          </p>
+          <p className="flex items-center gap-2.5">
+            <Armchair className="size-4 text-white/70" strokeWidth={1.6} />
+            <span>Workplace: {workspace.workplace}</span>
+          </p>
+          <p className="flex items-center gap-2.5">
+            <Banknote className="size-4 text-white/70" strokeWidth={1.6} />
+            <span>Price: {workspace.price}$ Per Month</span>
+          </p>
+        </div>
+
+        <Button
+          nativeButton={false}
+          render={<Link href={`/workspace/${workspace.id}`} />}
+          className="mt-5 h-auto w-full justify-between gap-0 rounded-lg p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
+          style={{ backgroundColor: lime }}
+        >
+          Get Workplace
+          <span className="grid size-9 place-items-center rounded-md border border-[#0b0b0b] bg-white text-[#0b0b0b]">
+            <ArrowUpRight className="size-4" strokeWidth={2} />
+          </span>
+        </Button>
+      </div>
+    </article>
+  )
+}
+
+export function Workspace({
+  limit,
+  variant = "carousel",
+}: {
+  limit?: number
+  variant?: "carousel" | "grid"
+}) {
   const [workspaces, setWorkspaces] = useState<WorkspaceItem[]>(fallbackWorkspaces)
 
   useEffect(() => {
@@ -294,6 +364,16 @@ export function Workspace({ limit }: { limit?: number }) {
               <p className="py-16 text-[15px] text-white/70">
                 No workspaces yet. Add one from the add workspace page.
               </p>
+            ) : variant === "grid" ? (
+              <div className="grid grid-cols-1 gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">
+                {visibleWorkspaces.map((workspace, index) => (
+                  <WorkspaceGridCard
+                    key={workspace.id}
+                    workspace={workspace}
+                    index={index}
+                  />
+                ))}
+              </div>
             ) : (
               <Carousel opts={{ loop: true, align: "start" }} className="w-full">
                 <AutoScroll />

@@ -33,7 +33,7 @@ const navLinks = [
   { href: "/workspace", label: "Workspace" },
   { href: "/my-workspace", label: "My Workspace", authOnly: true },
   { href: "/my-booking", label: "My Booking", authOnly: true },
-  { href: "/add-workspace", label: "Add Workspace" },
+  { href: "/add-workspace", label: "Add Workspace", authOnly: true },
 ]
 
 export function Navbar() {
