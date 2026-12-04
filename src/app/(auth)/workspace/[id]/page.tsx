@@ -183,7 +183,7 @@ function WorkspaceDetail() {
     <main className="flex flex-1 flex-col bg-white">
       <section className="w-full bg-white px-2 py-2 sm:px-3 sm:py-3">
         <div className="relative mx-auto w-full max-w-[1900px] overflow-hidden rounded-[20px] bg-[#0c2b33] text-white">
-          <div className="mx-auto w-full max-w-130 px-4 py-8 sm:px-8 sm:py-12">
+         <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Button
                 variant="ghost"
