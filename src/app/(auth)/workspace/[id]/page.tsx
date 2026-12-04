@@ -157,6 +157,29 @@ function WorkspaceDetail() {
           return
         }
       } catch {
+        // fall back to the public list below
+      }
+
+      try {
+        const response = await fetch(`${WORKSPACES_API}/workspaces`, {
+          cache: "no-store",
+        })
+
+        if (response.ok) {
+          const data = (await response.json()) as ApiWorkspace[]
+          const match = data.find(
+            (item) => normalizeWorkspace(item, 0).id === id
+          )
+
+          if (match) {
+            if (active) {
+              setWorkspace(normalizeWorkspace(match, 0))
+              setStatus("ready")
+            }
+            return
+          }
+        }
+      } catch {
         // fall back to bundled workspaces below
       }
 

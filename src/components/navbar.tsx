@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/hover-card"
 import { LogoMark } from "@/components/logo"
 import { authClient } from "@/lib/auth-client"
-import { clearAuthToken } from "@/lib/auth-token"
+import { clearAuthTokenCookie } from "@/lib/auth-token"
 import { getAvatarSrc, getInitials } from "@/lib/avatar"
 
 const navLinks = [
@@ -50,7 +50,7 @@ export function Navbar() {
 
   async function handleSignOut() {
     await authClient.signOut()
-    clearAuthToken()
+    await clearAuthTokenCookie()
     router.push("/")
     router.refresh()
   }
