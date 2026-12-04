@@ -15,7 +15,7 @@ export type ApiWorkspace = Partial<Omit<Workspace, "id">> & {
 }
 
 export const WORKSPACES_API =
-  process.env.NEXT_PUBLIC_API_URL ?? "https://studiospace-server-flax.vercel.app/workspace"
+  process.env.NEXT_PUBLIC_API_URL ?? "https://studiospace-server-flax.vercel.app"
 
 export const fallbackWorkspaces: Workspace[] = [
   {
