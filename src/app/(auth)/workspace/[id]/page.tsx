@@ -144,7 +144,7 @@ function WorkspaceDetail() {
     const load = async () => {
       try {
         const response = await authFetch(
-          `${WORKSPACES_API}/workspaces/${encodeURIComponent(id)}`,
+          `${WORKSPACES_API}/workspace/${encodeURIComponent(id)}`,
           { cache: "no-store" }
         )
 
