@@ -23,8 +23,6 @@ import {
   type Booking,
 } from "@/lib/bookings"
 
-const lime = "#a4e80c"
-
 function BookingCard({
   booking,
   onDelete,
@@ -83,8 +81,7 @@ function BookingCard({
           <Button
             nativeButton={false}
             render={<Link href={`/workspace/${booking.workspaceId}`} />}
-            className="h-11 flex-1 justify-between rounded-lg p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-            style={{ backgroundColor: lime }}
+            className="h-11 flex-1 justify-between rounded-lg bg-[#a4e80c] p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
           >
             View Details
             <span className="grid size-9 place-items-center rounded-md border border-[#0b0b0b] bg-white text-[#0b0b0b]">
@@ -186,8 +183,7 @@ export default function MyBookingPage() {
           <div>
             <div className="flex items-center gap-2">
               <span
-                className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
-                style={{ backgroundColor: lime }}
+                className="grid size-5 place-items-center rounded-full bg-[#a4e80c] text-[#0b0b0b]"
               >
                 <CalendarCheck className="size-3.5" strokeWidth={2.6} />
               </span>
@@ -199,8 +195,7 @@ export default function MyBookingPage() {
             <h1 className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0d1321] sm:text-[44px]">
               Your{" "}
               <span
-                className="font-normal italic"
-                style={{ fontFamily: "var(--font-instrument-serif)" }}
+                className="font-serif font-normal italic"
               >
                 Bookings
               </span>
@@ -214,8 +209,7 @@ export default function MyBookingPage() {
           <Button
             nativeButton={false}
             render={<Link href="/workspace" />}
-            className="h-12 gap-2 self-start rounded-lg px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105 sm:self-auto"
-            style={{ backgroundColor: lime }}
+            className="h-12 gap-2 self-start rounded-lg bg-[#a4e80c] px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105 sm:self-auto"
           >
             <Plus className="size-4" strokeWidth={2.5} />
             Browse Workspaces
@@ -243,8 +237,7 @@ export default function MyBookingPage() {
             <Button
               nativeButton={false}
               render={<Link href="/workspace" />}
-              className="mt-6 h-11 gap-2 rounded-lg px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-              style={{ backgroundColor: lime }}
+              className="mt-6 h-11 gap-2 rounded-lg bg-[#a4e80c] px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
             >
               <Plus className="size-4" strokeWidth={2.5} />
               Browse Workspaces

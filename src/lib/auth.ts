@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
+import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 
 const mongoUri = process.env.MONGO_URI;
@@ -14,6 +15,11 @@ const db = client.db("studiospace");
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+const appUrl = (
+  process.env.MAIN_URI ??
+  process.env.BETTER_AUTH_URL ??
+  "http://localhost:3000"
+).replace(/\/$/, "");
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
@@ -21,8 +27,8 @@ export const auth = betterAuth({
     transaction: false,
   }),
   secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.MAIN_URI ?? "http://localhost:3000",
-  trustedOrigins: [process.env.MAIN_URI ?? "http://localhost:3000"],
+  baseURL: appUrl,
+  trustedOrigins: [appUrl],
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 8,
@@ -36,5 +42,13 @@ export const auth = betterAuth({
           },
         }
       : undefined,
-  plugins: [nextCookies()],
+  plugins: [
+    jwt({
+      jwt: {
+        issuer: appUrl,
+        audience: appUrl,
+      },
+    }),
+    nextCookies(),
+  ],
 });

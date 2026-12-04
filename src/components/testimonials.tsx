@@ -2,8 +2,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { Play, Plus, Quote, Star } from "lucide-react"
 
-const lime = "#a4e80c"
-
 const quote =
   "Accelerate your innovation journey with time to expertise of world I get more work done here than anywhere else. The space is quiet, clean, and comfortable—exactly what I needed for my daily workflow."
 
@@ -59,8 +57,7 @@ function TestimonialCard({
       {showDot ? (
         <span
           aria-hidden="true"
-          className="absolute -right-2 -top-2 size-4 rounded-full"
-          style={{ backgroundColor: lime }}
+          className="absolute -right-2 -top-2 size-4 rounded-full bg-[#a4e80c]"
         />
       ) : null}
 
@@ -70,7 +67,7 @@ function TestimonialCard({
             <Star
               key={index}
               aria-hidden="true"
-              className="size-[22px] fill-[#f6a623] text-[#f6a623]"
+              className="size-5.5 fill-[#f6a623] text-[#f6a623]"
             />
           ))}
         </div>
@@ -89,7 +86,7 @@ function TestimonialCard({
 
 function VideoCard() {
   return (
-    <div className="group relative min-h-[420px] flex-1 overflow-hidden rounded-[16px] bg-neutral-200 lg:min-h-0">
+    <div className="group relative min-h-105 flex-1 overflow-hidden rounded-[16px] bg-neutral-200 lg:min-h-0">
       <Image
         src="/images/workspace.jpg"
         alt="A member working at a desk in the studio"
@@ -99,8 +96,7 @@ function VideoCard() {
       />
       <Link
         href="#"
-        className="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-[10px] px-5 py-3 text-[13px] font-bold uppercase tracking-[0.08em] text-[#0b0b0b] transition-transform hover:scale-[1.02]"
-        style={{ backgroundColor: lime }}
+        className="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-[10px] bg-[#a4e80c] px-5 py-3 text-[13px] font-bold uppercase tracking-[0.08em] text-[#0b0b0b] transition-transform hover:scale-[1.02]"
       >
         Watch Video
         <Play className="size-4 fill-[#0b0b0b]" />
@@ -112,12 +108,11 @@ function VideoCard() {
 export function Testimonials() {
   return (
     <section className="w-full bg-[#f7f7f5] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
-      <div className="mx-auto w-full max-w-[1300px]">
+      <div className="mx-auto w-full max-w-325">
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center gap-2">
             <span
-              className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
-              style={{ backgroundColor: lime }}
+              className="grid size-5 place-items-center rounded-full bg-[#a4e80c] text-[#0b0b0b]"
             >
               <Plus className="size-3.5" strokeWidth={3} />
             </span>
@@ -129,8 +124,7 @@ export function Testimonials() {
           <h2 className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0d1321] sm:text-[46px] lg:text-[52px]">
             Hear What Our Members
             <span
-              className="mt-1 block font-normal italic"
-              style={{ fontFamily: "var(--font-instrument-serif)" }}
+              className="mt-1 block font-serif font-normal italic"
             >
               Are Saying About Us
             </span>
@@ -158,8 +152,7 @@ export function Testimonials() {
 
         <div className="mt-10 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-center">
           <span
-            className="rounded-full px-4 py-1.5 text-[13px] font-medium text-[#0b0b0b]"
-            style={{ backgroundColor: lime }}
+            className="rounded-full bg-[#a4e80c] px-4 py-1.5 text-[13px] font-medium text-[#0b0b0b]"
           >
             Join
           </span>

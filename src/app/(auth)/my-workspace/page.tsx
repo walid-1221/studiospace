@@ -24,8 +24,6 @@ import {
   type Workspace,
 } from "@/lib/workspaces"
 
-const lime = "#a4e80c"
-
 function WorkspaceCard({
   workspace,
   onDelete,
@@ -48,7 +46,7 @@ function WorkspaceCard({
         className="block"
         aria-label={`View ${workspace.title}`}
       >
-        <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+        <div className="relative aspect-4/3 overflow-hidden bg-neutral-100">
           <Image
             src={workspace.image}
             alt={workspace.title}
@@ -80,8 +78,7 @@ function WorkspaceCard({
           <Button
             nativeButton={false}
             render={<Link href={`/workspace/${workspace.id}`} />}
-            className="h-11 flex-1 justify-between rounded-lg p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-            style={{ backgroundColor: lime }}
+            className="h-11 flex-1 justify-between rounded-lg bg-[#a4e80c] p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
           >
             View Details
             <span className="grid size-9 place-items-center rounded-md border border-[#0b0b0b] bg-white text-[#0b0b0b]">
@@ -208,13 +205,12 @@ export default function MyWorkspacePage() {
 
   return (
     <main className="flex flex-1 flex-col bg-[#f5f5f3]">
-      <section className="mx-auto w-full max-w-[1300px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+      <section className="mx-auto w-full max-w-325 px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
               <span
-                className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
-                style={{ backgroundColor: lime }}
+                className="grid size-5 place-items-center rounded-full bg-[#a4e80c] text-[#0b0b0b]"
               >
                 <Plus className="size-3.5" strokeWidth={3} />
               </span>
@@ -226,13 +222,12 @@ export default function MyWorkspacePage() {
             <h1 className="mt-5 text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0d1321] sm:text-[44px]">
               Your Added{" "}
               <span
-                className="font-normal italic"
-                style={{ fontFamily: "var(--font-instrument-serif)" }}
+                className="font-serif font-normal italic"
               >
                 Workspaces
               </span>
             </h1>
-            <p className="mt-3 max-w-[520px] text-[15px] leading-7 text-[#6b7280]">
+            <p className="mt-3 max-w-130 text-[15px] leading-7 text-[#6b7280]">
               Everything you have listed in one place. Open any workspace to
               review its details.
             </p>
@@ -241,8 +236,7 @@ export default function MyWorkspacePage() {
           <Button
             nativeButton={false}
             render={<Link href="/add-workspace" />}
-            className="h-12 gap-2 self-start rounded-lg px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105 sm:self-auto"
-            style={{ backgroundColor: lime }}
+            className="h-12 gap-2 self-start rounded-lg bg-[#a4e80c] px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105 sm:self-auto"
           >
             <Plus className="size-4" strokeWidth={2.5} />
             Add Workspace
@@ -254,7 +248,7 @@ export default function MyWorkspacePage() {
             {Array.from({ length: 3 }).map((_, index) => (
               <div
                 key={index}
-                className="h-[420px] animate-pulse rounded-[16px] bg-neutral-200/70"
+                className="h-105 animate-pulse rounded-[16px] bg-neutral-200/70"
               />
             ))}
           </div>
@@ -279,8 +273,7 @@ export default function MyWorkspacePage() {
             <Button
               nativeButton={false}
               render={<Link href="/add-workspace" />}
-              className="mt-6 h-11 gap-2 rounded-lg px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-              style={{ backgroundColor: lime }}
+              className="mt-6 h-11 gap-2 rounded-lg bg-[#a4e80c] px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
             >
               <Plus className="size-4" strokeWidth={2.5} />
               Add Workspace

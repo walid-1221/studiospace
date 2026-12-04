@@ -99,8 +99,7 @@ export function Banner() {
                 </span>
               </span>
               <span
-                className="mt-1 block text-[42px] font-normal italic leading-none text-[#b7e600] sm:text-6xl lg:text-[64px] xl:text-[72px]"
-                style={{ fontFamily: "var(--font-instrument-serif)" }}
+                className="mt-1 block font-serif text-[42px] font-normal italic leading-none text-[#b7e600] sm:text-6xl lg:text-[64px] xl:text-[72px]"
               >
                 Professionals
               </span>

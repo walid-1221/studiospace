@@ -18,8 +18,6 @@ import { Button } from "@/components/ui/button"
 import { authClient } from "@/lib/auth-client"
 import { getAvatarSrc, getInitials } from "@/lib/avatar"
 
-const lime = "#a4e80c"
-
 function formatDate(value?: string | Date | null) {
   if (!value) {
     return "—"
@@ -60,8 +58,7 @@ export default function ProfilePage() {
           <Button
             nativeButton={false}
             render={<Link href="/signin?redirect=/profile" />}
-            className="mt-6 h-11 gap-2 rounded-lg px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-            style={{ backgroundColor: lime }}
+            className="mt-6 h-11 gap-2 rounded-lg bg-[#a4e80c] px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
           >
             Sign In
             <ArrowUpRight className="size-4" strokeWidth={2.5} />
@@ -96,8 +93,7 @@ export default function ProfilePage() {
           <h1 className="text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0d1321] sm:text-[44px]">
             My{" "}
             <span
-              className="font-normal italic"
-              style={{ fontFamily: "var(--font-instrument-serif)" }}
+              className="font-serif font-normal italic"
             >
               Profile
             </span>
@@ -105,13 +101,7 @@ export default function ProfilePage() {
         </div>
 
         <div className="mt-8 overflow-hidden rounded-[20px] border border-neutral-200 bg-white shadow-sm">
-          <div
-            className="h-28 w-full"
-            style={{
-              background:
-                "linear-gradient(120deg, #0c2b33 0%, #123a3b 55%, #1c4a45 100%)",
-            }}
-          />
+          <div className="h-28 w-full bg-gradient-to-br from-[#0c2b33] via-[#123a3b] to-[#1c4a45]" />
 
           <div className="px-6 pb-8 sm:px-8">
             <div className="-mt-14 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
@@ -133,8 +123,7 @@ export default function ProfilePage() {
               <Button
                 nativeButton={false}
                 render={<Link href="/profile/update" />}
-                className="h-11 gap-2 self-start rounded-lg px-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105 sm:self-auto"
-                style={{ backgroundColor: lime }}
+                className="h-11 gap-2 self-start rounded-lg bg-[#a4e80c] px-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105 sm:self-auto"
               >
                 <Pencil className="size-4" strokeWidth={2} />
                 Update Details

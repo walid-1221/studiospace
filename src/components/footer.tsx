@@ -4,8 +4,6 @@ import { Mail, MapPin, Phone } from "lucide-react"
 import { LogoMark } from "@/components/logo"
 import { Separator } from "@/components/ui/separator"
 
-const lime = "#a4e80c"
-
 const footerColumns = [
   {
     title: "Workspace",
@@ -104,8 +102,7 @@ export function Footer() {
 
           <span
             aria-hidden="true"
-            className="absolute right-0 top-1/2 hidden size-3 -translate-y-1/2 translate-x-1/2 rounded-full lg:block"
-            style={{ backgroundColor: lime }}
+            className="absolute right-0 top-1/2 hidden size-3 -translate-y-1/2 translate-x-1/2 rounded-full bg-[#a4e80c] lg:block"
           />
 
           <div className="relative z-10 mx-auto grid w-full max-w-[1180px] grid-cols-1 gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[360px_1px_minmax(0,1fr)] lg:gap-x-5">

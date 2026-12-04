@@ -1,3 +1,5 @@
+import { authClient } from "@/lib/auth-client"
+
 const TOKEN_CACHE_MS = 5 * 60 * 1000
 
 let cachedToken: string | null = null
@@ -10,11 +12,7 @@ export function clearAuthToken() {
 }
 
 export async function getAuthToken(force = false) {
-  if (
-    !force &&
-    cachedToken &&
-    Date.now() - cachedAt < TOKEN_CACHE_MS
-  ) {
+  if (!force && cachedToken && Date.now() - cachedAt < TOKEN_CACHE_MS) {
     return cachedToken
   }
 
@@ -24,18 +22,12 @@ export async function getAuthToken(force = false) {
 
   inflight = (async () => {
     try {
-      const response = await fetch("/api/auth/jwt", {
-        method: "GET",
-        credentials: "include",
-        cache: "no-store",
-      })
+      const { data, error } = await authClient.$fetch<{ token: string }>(
+        "/token",
+        { method: "GET", credentials: "include" }
+      )
 
-      if (!response.ok) {
-        return null
-      }
-
-      const data = (await response.json()) as { token?: string }
-      if (!data.token) {
+      if (error || !data?.token) {
         return null
       }
 
@@ -50,19 +42,6 @@ export async function getAuthToken(force = false) {
   })()
 
   return inflight
-}
-
-export async function clearAuthTokenCookie() {
-  clearAuthToken()
-
-  try {
-    await fetch("/api/auth/jwt", {
-      method: "DELETE",
-      credentials: "include",
-    })
-  } catch {
-    // ignore network errors while signing out
-  }
 }
 
 export async function authFetch(

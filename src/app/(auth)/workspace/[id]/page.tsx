@@ -21,8 +21,6 @@ import {
   type Workspace,
 } from "@/lib/workspaces"
 
-const lime = "#a4e80c"
-
 function Stat({
   icon: Icon,
   label,
@@ -33,7 +31,7 @@ function Stat({
   value: string
 }) {
   return (
-    <Card className="bg-white/[0.04] ring-1 ring-white/10">
+    <Card className="bg-white/4 ring-1 ring-white/10">
       <CardContent className="flex flex-col gap-3 p-5">
         <span className="grid size-10 place-items-center rounded-full bg-white/10 text-white">
           <Icon className="size-5" strokeWidth={1.8} />
@@ -185,7 +183,7 @@ function WorkspaceDetail() {
     <main className="flex flex-1 flex-col bg-white">
       <section className="w-full bg-white px-2 py-2 sm:px-3 sm:py-3">
         <div className="relative mx-auto w-full max-w-[1900px] overflow-hidden rounded-[20px] bg-[#0c2b33] text-white">
-          <div className="mx-auto w-full max-w-[1400px] px-4 py-8 sm:px-8 sm:py-12">
+          <div className="mx-auto w-full max-w-130 px-4 py-8 sm:px-8 sm:py-12">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Button
                 variant="ghost"
@@ -214,8 +212,7 @@ function WorkspaceDetail() {
                 <Button
                   nativeButton={false}
                   render={<Link href="/workspace" />}
-                  className="mt-6 h-11 gap-2 rounded-lg px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-[#0b0b0b] hover:brightness-105"
-                  style={{ backgroundColor: lime }}
+                  className="mt-6 h-11 gap-2 rounded-lg bg-[#a4e80c] px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-[#0b0b0b] hover:brightness-105"
                 >
                   Browse Workspaces
                   <ArrowUpRight className="size-4" />
@@ -223,7 +220,7 @@ function WorkspaceDetail() {
               </div>
             ) : (
               <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-white/5 lg:aspect-auto lg:min-h-[520px]">
+                <div className="relative h-105 overflow-hidden rounded-[18px] bg-white/5 lg:aspect-auto lg:min-h-130">
                   <Image
                     src={workspace.image}
                     alt={workspace.title}
@@ -236,8 +233,7 @@ function WorkspaceDetail() {
 
                 <div className="flex flex-col">
                   <span
-                    className="inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]"
-                    style={{ backgroundColor: lime }}
+                    className="inline-flex w-fit items-center gap-2 rounded-full bg-[#a4e80c] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b]"
                   >
                     <span className="size-1.5 rounded-full bg-[#0b0b0b]" />
                     Workspace
@@ -247,7 +243,7 @@ function WorkspaceDetail() {
                     {workspace.title}
                   </h1>
 
-                  <p className="mt-4 max-w-[560px] text-[15px] leading-7 text-white/70">
+                  <p className="mt-4 max-w-140 text-[15px] leading-7 text-white/70">
                     A {workspace.square || "spacious"} workspace for up to{" "}
                     {workspace.workplace || "several"} people, available for{" "}
                     {workspace.price || "a flexible"} per month. Book it now and
@@ -270,7 +266,7 @@ function WorkspaceDetail() {
                     />
                   </div>
 
-                  <div className="mt-8 flex items-end justify-between gap-6 rounded-[16px] bg-white/[0.04] p-5 ring-1 ring-white/10">
+                  <div className="mt-8 flex items-end justify-between gap-6 rounded-[16px] bg-white/4 p-5 ring-1 ring-white/10">
                     <div>
                       <p className="text-[12px] uppercase tracking-[0.16em] text-white/50">
                         Starting from
@@ -286,8 +282,7 @@ function WorkspaceDetail() {
                     <Button
                       type="button"
                       onClick={handleBook}
-                      className="h-12 gap-2 rounded-lg px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-[#0b0b0b] hover:brightness-105"
-                      style={{ backgroundColor: lime }}
+                      className="h-12 gap-2 rounded-lg bg-[#a4e80c] px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-[#0b0b0b] hover:brightness-105"
                     >
                       {booked ? "Booked" : "Book Now"}
                       <ArrowUpRight className="size-4" />

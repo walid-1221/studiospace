@@ -3,10 +3,7 @@
 import { useEffect } from "react"
 
 import { authClient } from "@/lib/auth-client"
-import {
-  clearAuthTokenCookie,
-  getAuthToken,
-} from "@/lib/auth-token"
+import { clearAuthToken, getAuthToken } from "@/lib/auth-token"
 
 export function AuthTokenSync() {
   const { data: session, isPending } = authClient.useSession()
@@ -22,7 +19,7 @@ export function AuthTokenSync() {
       return
     }
 
-    clearAuthTokenCookie()
+    clearAuthToken()
   }, [isPending, userId])
 
   return null

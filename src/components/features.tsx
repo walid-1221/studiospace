@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react"
 import {
   Armchair,
   Coffee,
@@ -37,8 +36,6 @@ const bottomFeatures: Feature[] = [
   { number: "07", title: "Printing & Office\nEssentials", icon: Package },
 ]
 
-const cardStyle = { "--card-spacing": "0px" } as CSSProperties
-
 function Arch({ active }: { active?: boolean }) {
   return (
     <svg
@@ -67,10 +64,7 @@ function FeatureItem({ feature }: { feature: Feature }) {
   const Icon = feature.icon
 
   return (
-    <Card
-      style={cardStyle}
-      className="relative items-center gap-0 overflow-visible rounded-none bg-transparent py-0 ring-0"
-    >
+    <Card className="relative items-center gap-0 overflow-visible rounded-none bg-transparent py-0 ring-0 [--card-spacing:0px]">
       <div className="relative aspect-[2/1] w-full">
         <Arch active={feature.active} />
         <span className="absolute inset-x-0 top-[35%] text-center text-[20px] font-semibold tracking-[-0.01em] text-[#0d1321]">

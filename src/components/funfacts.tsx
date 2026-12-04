@@ -1,13 +1,9 @@
-import type { CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Plus } from "lucide-react"
 
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "cn"
-
-const lime = "#a4e80c"
-const cardStyle = { "--card-spacing": "2rem" } as CSSProperties
 
 type Stat = {
   value: string
@@ -42,9 +38,8 @@ function StatCard({ value, tone }: Stat) {
 
   return (
     <Card
-      style={cardStyle}
       className={cn(
-        "min-h-[280px] justify-center gap-0 rounded-[12px] py-(--card-spacing) ring-0 sm:min-h-[300px]",
+        "min-h-[280px] justify-center gap-0 rounded-[12px] py-(--card-spacing) ring-0 [--card-spacing:2rem] sm:min-h-[300px]",
         isLime ? "bg-[#d2ee72]" : "border border-neutral-200 bg-white"
       )}
     >
@@ -70,8 +65,7 @@ export function FunFacts() {
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center gap-2">
             <span
-              className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
-              style={{ backgroundColor: lime }}
+              className="grid size-5 place-items-center rounded-full bg-[#a4e80c] text-[#0b0b0b]"
             >
               <Plus className="size-3.5" strokeWidth={3} />
             </span>
@@ -86,8 +80,7 @@ export function FunFacts() {
               <span className="block">
                 Toward Success{" "}
                 <span
-                  className="font-normal italic"
-                  style={{ fontFamily: "var(--font-instrument-serif)" }}
+                  className="font-serif font-normal italic"
                 >
                   Toward Success
                 </span>
@@ -121,8 +114,7 @@ export function FunFacts() {
         <div className="mt-10 flex flex-col items-center gap-5">
           <div className="flex flex-wrap items-center justify-center gap-2.5 text-[14px] text-[#4a4a4a]">
             <span
-              className="rounded-full px-4 py-1.5 text-[13px] font-medium text-[#0b0b0b]"
-              style={{ backgroundColor: lime }}
+              className="rounded-full bg-[#a4e80c] px-4 py-1.5 text-[13px] font-medium text-[#0b0b0b]"
             >
               Free
             </span>
@@ -136,8 +128,7 @@ export function FunFacts() {
           </div>
           <span
             aria-hidden="true"
-            className="size-3 rounded-full"
-            style={{ backgroundColor: lime }}
+            className="size-3 rounded-full bg-[#a4e80c]"
           />
         </div>
       </div>

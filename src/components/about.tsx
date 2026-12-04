@@ -5,8 +5,6 @@ import { ArrowUpRight, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 
-const lime = "#a4e80c"
-
 function ExperienceBadge() {
   return (
     <div className="absolute left-[515px] top-0 hidden h-[177px] w-[165px] lg:block">
@@ -17,7 +15,7 @@ function ExperienceBadge() {
       >
         <path
           d="M26 0H139A26 26 0 0 1 165 26V58A22 29 0 0 0 165 116V151A26 26 0 0 1 139 177H26A26 26 0 0 1 0 151V26A26 26 0 0 1 26 0Z"
-          fill={lime}
+          fill="#a4e80c"
         />
       </svg>
       <div className="relative flex h-full flex-col items-center justify-center text-center text-[#0b0b0b]">
@@ -66,8 +64,7 @@ export function About() {
           <div className="w-full max-w-[517px] lg:pt-1">
             <div className="flex items-center gap-2.5">
               <span
-                className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
-                style={{ backgroundColor: lime }}
+                className="grid size-5 place-items-center rounded-full bg-[#a4e80c] text-[#0b0b0b]"
               >
                 <Plus className="size-3.5" strokeWidth={3} />
               </span>
@@ -79,8 +76,7 @@ export function About() {
             <h2 className="mt-5 text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] text-[#0d1321] sm:text-[46px] lg:text-[50px]">
               Modern workspace that
               <span
-                className="mt-1 block font-normal italic"
-                style={{ fontFamily: "var(--font-instrument-serif)" }}
+                className="mt-1 block font-serif font-normal italic"
               >
                 for your success
               </span>
@@ -101,8 +97,7 @@ export function About() {
 
             <Button
               render={<Link href="#" />}
-              className="mt-10 h-11 gap-0 rounded-md p-1 pl-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-              style={{ backgroundColor: lime }}
+              className="mt-10 h-11 gap-0 rounded-md bg-[#a4e80c] p-1 pl-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
             >
               <span className="pr-4">About Us</span>
               <span className="grid size-9 place-items-center rounded-md border border-[#0b0b0b] bg-white text-[#0b0b0b]">

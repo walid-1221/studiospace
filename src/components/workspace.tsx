@@ -28,21 +28,19 @@ import {
   type Workspace as WorkspaceItem,
 } from "@/lib/workspaces"
 
-const lime = "#a4e80c"
-
 const mosaicTiles = [
-  { top: "10%", left: "46%", size: 58 },
-  { top: "6%", left: "61%", size: 40 },
-  { top: "17%", left: "56%", size: 30 },
-  { top: "9%", left: "70%", size: 70 },
-  { top: "25%", left: "63%", size: 44 },
-  { top: "19%", left: "79%", size: 36 },
-  { top: "30%", left: "74%", size: 55 },
-  { top: "36%", left: "59%", size: 38 },
-  { top: "40%", left: "83%", size: 46 },
-  { top: "14%", left: "39%", size: 34 },
-  { top: "33%", left: "90%", size: 50 },
-  { top: "5%", left: "86%", size: 42 },
+  "top-[10%] left-[46%] size-[58px]",
+  "top-[6%] left-[61%] size-[40px]",
+  "top-[17%] left-[56%] size-[30px]",
+  "top-[9%] left-[70%] size-[70px]",
+  "top-[25%] left-[63%] size-[44px]",
+  "top-[19%] left-[79%] size-[36px]",
+  "top-[30%] left-[74%] size-[55px]",
+  "top-[36%] left-[59%] size-[38px]",
+  "top-[40%] left-[83%] size-[46px]",
+  "top-[14%] left-[39%] size-[34px]",
+  "top-[33%] left-[90%] size-[50px]",
+  "top-[5%] left-[86%] size-[42px]",
 ]
 
 function Marquee({ items }: { items: string[] }) {
@@ -51,11 +49,8 @@ function Marquee({ items }: { items: string[] }) {
   const sequence = Array.from({ length: copies }, () => base).flat()
 
   return (
-    <div className="relative overflow-hidden py-4" style={{ backgroundColor: lime }}>
-      <div
-        className="flex w-max"
-        style={{ animation: "marquee 52s linear infinite" }}
-      >
+    <div className="relative overflow-hidden bg-[#a4e80c] py-4">
+      <div className="flex w-max animate-marquee">
         {[0, 1].map((copy) => (
           <div key={copy} className="flex items-center">
             {sequence.map((item, index) => (
@@ -87,13 +82,7 @@ function Mosaic() {
       {mosaicTiles.map((tile, index) => (
         <span
           key={index}
-          className="absolute bg-white/[0.03]"
-          style={{
-            top: tile.top,
-            left: tile.left,
-            width: tile.size,
-            height: tile.size,
-          }}
+          className={`absolute bg-white/3 ${tile}`}
         />
       ))}
     </div>
@@ -125,8 +114,7 @@ function CarouselControls() {
         size="icon"
         onClick={scrollPrev}
         aria-label="Previous workspace"
-        className="size-11 rounded-full border-0 text-[#0b0b0b] hover:brightness-105"
-        style={{ backgroundColor: lime }}
+        className="size-11 rounded-full border-0 bg-[#a4e80c] text-[#0b0b0b] hover:brightness-105"
       >
         <ChevronLeft className="size-5" strokeWidth={2.2} />
       </Button>
@@ -135,8 +123,7 @@ function CarouselControls() {
         size="icon"
         onClick={scrollNext}
         aria-label="Next workspace"
-        className="size-11 rounded-full border-0 text-[#0b0b0b] hover:brightness-105"
-        style={{ backgroundColor: lime }}
+        className="size-11 rounded-full border-0 bg-[#a4e80c] text-[#0b0b0b] hover:brightness-105"
       >
         <ChevronRight className="size-5" strokeWidth={2.2} />
       </Button>
@@ -156,17 +143,16 @@ function WorkspaceCard({
   return (
     <article className="overflow-hidden rounded-[14px] bg-[#123a3b] md:grid md:grid-cols-[300px_1fr]">
       <div className="flex flex-col">
-        <div className="px-6 py-5" style={{ backgroundColor: lime }}>
+        <div className="bg-[#a4e80c] px-6 py-5">
           <h2 className="truncate text-[20px] font-semibold tracking-[-0.01em] text-[#0b0b0b]">
             {workspace.title}
           </h2>
         </div>
 
-        <div className="flex flex-1 flex-col bg-gradient-to-b from-[#18403d] to-[#0d2b30] p-6 text-white">
+        <div className="flex flex-1 flex-col bg-linear-to-b from-[#18403d] to-[#0d2b30] p-6 text-white">
           <span
             aria-hidden="true"
-            className="self-end text-[80px] font-light leading-none tracking-[-0.05em] text-transparent"
-            style={{ WebkitTextStroke: "1.5px rgba(255,255,255,0.85)" }}
+            className="self-end text-[80px] font-light leading-none tracking-tighter text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.85)]"
           >
             {number}
           </span>
@@ -189,8 +175,7 @@ function WorkspaceCard({
           <Button
             nativeButton={false}
             render={<Link href={`/workspace/${workspace.id}`} />}
-            className="mt-6 h-auto w-full max-w-[230px] justify-between gap-0 rounded-lg p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-            style={{ backgroundColor: lime }}
+            className="mt-6 h-auto w-full max-w-57.5 justify-between gap-0 rounded-lg bg-[#a4e80c] p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
           >
             Get Workplace
             <span className="grid size-9 place-items-center rounded-md border border-[#0b0b0b] bg-white text-[#0b0b0b]">
@@ -200,7 +185,7 @@ function WorkspaceCard({
         </div>
       </div>
 
-      <div className="relative min-h-[260px] md:min-h-[500px]">
+      <div className="relative min-h-65 md:min-h-125">
         <Image
           src={workspace.image}
           alt={workspace.title}
@@ -224,7 +209,7 @@ function WorkspaceGridCard({
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-[14px] bg-[#123a3b] ring-1 ring-white/10">
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#0d2b30]">
+      <div className="relative aspect-4/3 overflow-hidden bg-[#0d2b30]">
         <Image
           src={workspace.image}
           alt={workspace.title}
@@ -234,14 +219,13 @@ function WorkspaceGridCard({
         />
         <span
           aria-hidden="true"
-          className="absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-[#0b0b0b]"
-          style={{ backgroundColor: lime }}
+          className="absolute left-4 top-4 rounded-full bg-[#a4e80c] px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-[#0b0b0b]"
         >
           {number}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col bg-gradient-to-b from-[#18403d] to-[#0d2b30] p-5 text-white">
+      <div className="flex flex-1 flex-col bg-linear-to-b from-[#18403d] to-[#0d2b30] p-5 text-white">
         <h2 className="truncate text-[20px] font-semibold tracking-[-0.01em]">
           {workspace.title}
         </h2>
@@ -264,8 +248,7 @@ function WorkspaceGridCard({
         <Button
           nativeButton={false}
           render={<Link href={`/workspace/${workspace.id}`} />}
-          className="mt-5 h-auto w-full justify-between gap-0 rounded-lg p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-          style={{ backgroundColor: lime }}
+          className="mt-5 h-auto w-full justify-between gap-0 rounded-lg bg-[#a4e80c] p-1 pl-5 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
         >
           Get Workplace
           <span className="grid size-9 place-items-center rounded-md border border-[#0b0b0b] bg-white text-[#0b0b0b]">
@@ -333,14 +316,12 @@ export function Workspace({
         <div className="relative z-10 px-4 pb-16 pt-8 text-center sm:px-6 sm:pb-20 sm:pt-10">
           <span
             aria-hidden="true"
-            className="mx-auto block size-3 rounded-full"
-            style={{ backgroundColor: lime }}
+            className="mx-auto block size-3 rounded-full bg-[#a4e80c]"
           />
 
           <div className="mt-12 flex items-center justify-center gap-2">
             <span
-              className="grid size-5 place-items-center rounded-full text-[#0b0b0b]"
-              style={{ backgroundColor: lime }}
+              className="grid size-5 place-items-center rounded-full bg-[#a4e80c] text-[#0b0b0b]"
             >
               <Plus className="size-3.5" strokeWidth={3} />
             </span>
@@ -352,14 +333,13 @@ export function Workspace({
           <h1 className="mt-5 text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[50px]">
             Discover Our Professional
             <span
-              className="mt-1 block font-normal italic"
-              style={{ fontFamily: "var(--font-instrument-serif)" }}
+              className="mt-1 block font-serif font-normal italic"
             >
               Deskly Meet Space
             </span>
           </h1>
 
-          <div className="mx-auto mt-12 w-full max-w-[1280px] sm:mt-14">
+          <div className="mx-auto mt-12 w-full max-w-7xl sm:mt-14">
             {visibleWorkspaces.length === 0 ? (
               <p className="py-16 text-[15px] text-white/70">
                 No workspaces yet. Add one from the add workspace page.

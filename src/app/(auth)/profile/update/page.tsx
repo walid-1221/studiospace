@@ -23,7 +23,6 @@ import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth-client"
 import { getAvatarSrc, getInitials } from "@/lib/avatar"
 
-const lime = "#a4e80c"
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 const MAX_IMAGE_DIMENSION = 512
 
@@ -297,8 +296,7 @@ function UpdateProfileForm({ user }: { user: SessionUser }) {
               <Button
                 type="submit"
                 disabled={status === "saving" || processing}
-                className="h-11 gap-2 rounded-lg px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-                style={{ backgroundColor: lime }}
+                className="h-11 gap-2 rounded-lg bg-[#a4e80c] px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
               >
                 <Save className="size-4" strokeWidth={2} />
                 {status === "saving" ? "Saving..." : "Save Changes"}
@@ -336,8 +334,7 @@ export default function UpdateProfilePage() {
         <h1 className="mt-4 text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#0d1321] sm:text-[38px]">
           Update your{" "}
           <span
-            className="font-normal italic"
-            style={{ fontFamily: "var(--font-instrument-serif)" }}
+            className="font-serif font-normal italic"
           >
             details
           </span>
@@ -366,8 +363,7 @@ export default function UpdateProfilePage() {
             <Button
               nativeButton={false}
               render={<Link href="/signin?redirect=/profile/update" />}
-              className="mt-5 h-11 gap-2 rounded-lg px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
-              style={{ backgroundColor: lime }}
+              className="mt-5 h-11 gap-2 rounded-lg bg-[#a4e80c] px-6 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] hover:brightness-105"
             >
               Sign In
             </Button>
