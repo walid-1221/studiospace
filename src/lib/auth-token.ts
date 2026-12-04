@@ -61,20 +61,39 @@ export async function clearAuthTokenCookie() {
   }
 }
 
-export async function authFetch(
-  input: RequestInfo | URL,
-  init: RequestInit = {}
-) {
-  const token = await getAuthToken()
+function withAuthHeader(init: RequestInit, token: string | null) {
   const headers = new Headers(init.headers)
 
   if (token) {
     headers.set("Authorization", `Bearer ${token}`)
   }
 
-  return fetch(input, {
+  return headers
+}
+
+export async function authFetch(
+  input: RequestInfo | URL,
+  init: RequestInit = {}
+) {
+  const token = await getAuthToken()
+
+  let response = await fetch(input, {
     ...init,
-    headers,
+    headers: withAuthHeader(init, token),
     credentials: init.credentials ?? "include",
   })
+
+  if (response.status === 401) {
+    const freshToken = await getAuthToken(true)
+
+    if (freshToken && freshToken !== token) {
+      response = await fetch(input, {
+        ...init,
+        headers: withAuthHeader(init, freshToken),
+        credentials: init.credentials ?? "include",
+      })
+    }
+  }
+
+  return response
 }
