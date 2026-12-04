@@ -47,6 +47,10 @@ export const auth = betterAuth({
       jwt: {
         issuer: appUrl,
         audience: appUrl,
+        definePayload: ({ user }) => ({
+          email: user.email,
+          name: user.name,
+        }),
       },
     }),
     nextCookies(),
